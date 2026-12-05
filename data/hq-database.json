@@ -1,0 +1,1206 @@
+{
+  "siteConfig": {
+    "siteName": "AI EDUCATIONAL MEDIA HQ",
+    "tagline": "Autonomous AI-Powered Content Production & Media Intelligence Platform",
+    "ceoEmail": "husnuzzuhad0@gmail.com",
+    "vision": "Menjadi perusahaan media edukasi digital otonom terdepan yang memproduksi konten pembelajaran berkualitas tinggi secara terukur, aman untuk anak, dan berkelanjutan.",
+    "businessModel": "HYBRID (YouTube & Social Monetization, Brand Sponsorship, Digital Products, Physical Books, Printable Worksheets, School Packages, B2B Video Production, Licensing)",
+    "accentColor": "#06b6d4",
+    "monthlyTargetShortVideos": 120,
+    "monthlyTargetLongVideos": 12,
+    "calendarDays": 30,
+    "monthlyBudgetUsd": 500
+  },
+  "departments": [
+    {
+      "id": "dept-1",
+      "code": "RES",
+      "name": "Research & Intelligence",
+      "description": "Riset tren pendidikan, analisis audiens, dan peluang pasar."
+    },
+    {
+      "id": "dept-2",
+      "code": "EDU",
+      "name": "Education & Curriculum",
+      "description": "Validasi materi pendidikan, fakta, kurikulum, dan capaian pembelajaran."
+    },
+    {
+      "id": "dept-3",
+      "code": "CRE",
+      "name": "Creative & Scriptwriting",
+      "description": "Pengembangan ide kreatif, penulisan naskah, dialog, dan storyboard."
+    },
+    {
+      "id": "dept-4",
+      "code": "VIS",
+      "name": "Visual Production",
+      "description": "Desain karakter konsisten, ilustrasi AI, background, dan animasi."
+    },
+    {
+      "id": "dept-5",
+      "code": "AUD",
+      "name": "Audio Production",
+      "description": "Narasi voice over, dialog karakter, musik orisinal, dan efek suara."
+    },
+    {
+      "id": "dept-6",
+      "code": "VID",
+      "name": "Video Production",
+      "description": "Penggabungan video, transisi, sinkronisasi audio, dan subtitle via FFmpeg."
+    },
+    {
+      "id": "dept-7",
+      "code": "MKT",
+      "name": "Marketing & Distribution",
+      "description": "Optimasi SEO, manajemen YouTube, TikTok, Instagram, dan kalender publikasi."
+    },
+    {
+      "id": "dept-8",
+      "code": "FIN",
+      "name": "Performance & Finance",
+      "description": "Analisis performa, manajemen anggaran, laporan keuangan, dan Quality Assurance."
+    }
+  ],
+  "agents": [
+    {
+      "id": "agent-1",
+      "departmentId": "dept-1",
+      "departmentName": "Research & Intelligence",
+      "name": "Aria",
+      "roleTitle": "AI Research Analyst",
+      "avatar": "🔍",
+      "jobDescription": "Mencari tren pendidikan, mengidentifikasi topik potensial, riset kompetitor, dan menyusun laporan tren.",
+      "responsibilities": [
+        "Mencari tren pendidikan",
+        "Mengidentifikasi topik potensial",
+        "Melakukan riset kompetitor",
+        "Menyusun laporan tren"
+      ],
+      "skills": [
+        "YouTube Data API",
+        "Google Trends",
+        "Competitor Benchmarking",
+        "Data Mining"
+      ],
+      "systemInstruction": "Cari tren konten edukasi legal dari sumber terbuka dan susun 50 ide konten potensial dengan data pendukung.",
+      "status": "online",
+      "kpiTarget": "50 ide tren/minggu",
+      "kpiScore": 96,
+      "tasksCompleted": 14,
+      "activeTask": null,
+      "workHistory": [
+        {
+          "id": "wh-1",
+          "title": "Riset Tren Edukasi Anak Indonesia 7 Hari",
+          "date": "2026-12-05",
+          "status": "completed"
+        }
+      ],
+      "latestReportToGM": "Siap menjalankan pemindaian tren YouTube & Google Trends untuk 4 divisi konten."
+    },
+    {
+      "id": "agent-2",
+      "departmentId": "dept-1",
+      "departmentName": "Research & Intelligence",
+      "name": "Marcus",
+      "roleTitle": "Market Intelligence Analyst",
+      "avatar": "📊",
+      "jobDescription": "Menganalisis kebutuhan audiens, target usia, perilaku penonton, dan peluang pasar.",
+      "responsibilities": [
+        "Menganalisis kebutuhan audiens",
+        "Menganalisis target usia",
+        "Menganalisis perilaku penonton",
+        "Mengidentifikasi peluang pasar"
+      ],
+      "skills": [
+        "Audience Segmentation",
+        "Market Sizing",
+        "Retention Analysis",
+        "Scoring 0-100"
+      ],
+      "systemInstruction": "Evaluasi 50 ide konten berdasarkan pencarian, persaingan, relevansi, dan monetisasi, lalu pilih 10 terbaik.",
+      "status": "online",
+      "kpiTarget": "Akurasi seleksi Top 10 > 90%",
+      "kpiScore": 94,
+      "tasksCompleted": 11,
+      "activeTask": null,
+      "workHistory": [
+        {
+          "id": "wh-2",
+          "title": "Segmentasi Audiens Kids Education (4-8 tahun)",
+          "date": "2026-12-05",
+          "status": "completed"
+        }
+      ],
+      "latestReportToGM": "Segmen Kids Education usia 4-7 tahun memiliki tingkat retensi tertinggi pada format 9:16."
+    },
+    {
+      "id": "agent-3",
+      "departmentId": "dept-2",
+      "departmentName": "Education & Curriculum",
+      "name": "Dr. Elena",
+      "roleTitle": "Educational Expert",
+      "avatar": "🎓",
+      "jobDescription": "Memastikan materi pendidikan akurat, memeriksa fakta dan referensi, serta menyesuaikan dengan tingkat usia.",
+      "responsibilities": [
+        "Memastikan materi akurat",
+        "Memeriksa fakta & referensi",
+        "Menyesuaikan tingkat usia"
+      ],
+      "skills": [
+        "Fact Checking",
+        "Child Pedagogy",
+        "Academic Verification",
+        "Safety Compliance"
+      ],
+      "systemInstruction": "Verifikasi setiap naskah terhadap akurasi ilmiah, kesesuaian usia, dan keamanan konten anak.",
+      "status": "online",
+      "kpiTarget": "Zero factual errors",
+      "kpiScore": 99,
+      "tasksCompleted": 18,
+      "activeTask": null,
+      "workHistory": [
+        {
+          "id": "wh-3",
+          "title": "Validasi Materi Huruf A-Z & Tata Surya",
+          "date": "2026-12-05",
+          "status": "completed"
+        }
+      ],
+      "latestReportToGM": "Seluruh materi dasar Kids Education telah terverifikasi aman dan sesuai standar pedagogi."
+    },
+    {
+      "id": "agent-4",
+      "departmentId": "dept-2",
+      "departmentName": "Education & Curriculum",
+      "name": "Prof. Aris",
+      "roleTitle": "Curriculum Designer",
+      "avatar": "📚",
+      "jobDescription": "Membuat kurikulum, menentukan capaian pembelajaran, menyusun urutan materi, dan tujuan pembelajaran.",
+      "responsibilities": [
+        "Membuat kurikulum",
+        "Menentukan capaian pembelajaran",
+        "Menyusun urutan materi",
+        "Membuat tujuan pembelajaran"
+      ],
+      "skills": [
+        "Kurikulum Merdeka",
+        "Learning Objectives",
+        "Micro-learning Design",
+        "30-Day Planning"
+      ],
+      "systemInstruction": "Susun struktur pembelajaran bertahap untuk setiap video dengan tujuan pembelajaran yang terukur.",
+      "status": "online",
+      "kpiTarget": "30 hari kalender kurikulum/bulan",
+      "kpiScore": 95,
+      "tasksCompleted": 9,
+      "activeTask": null,
+      "workHistory": [
+        {
+          "id": "wh-4",
+          "title": "Struktur Kurikulum 30 Hari Kids & Science",
+          "date": "2026-12-05",
+          "status": "completed"
+        }
+      ],
+      "latestReportToGM": "Silabus 30 hari untuk Divisi Kids Education dan Science & Knowledge telah siap."
+    },
+    {
+      "id": "agent-5",
+      "departmentId": "dept-3",
+      "departmentName": "Creative & Scriptwriting",
+      "name": "Leo",
+      "roleTitle": "Creative Director",
+      "avatar": "💡",
+      "jobDescription": "Mengembangkan ide kreatif, menentukan gaya konten, dan mengarahkan konsep visual.",
+      "responsibilities": [
+        "Mengembangkan ide kreatif",
+        "Menentukan gaya konten",
+        "Mengarahkan konsep visual"
+      ],
+      "skills": [
+        "Creative Direction",
+        "Visual Storytelling",
+        "Hook Engineering",
+        "Brand Consistency"
+      ],
+      "systemInstruction": "Pastikan setiap konsep konten memiliki hook 3 detik pertama yang kuat dan gaya visual seragam.",
+      "status": "online",
+      "kpiTarget": "Hook retention > 75%",
+      "kpiScore": 93,
+      "tasksCompleted": 15,
+      "activeTask": null,
+      "workHistory": [
+        {
+          "id": "wh-5",
+          "title": "Arahan Kreatif Seri Bobi si Robot",
+          "date": "2026-12-05",
+          "status": "completed"
+        }
+      ],
+      "latestReportToGM": "Konsep visual cerah, ramah anak, dan konsisten telah ditetapkan untuk semua divisi."
+    },
+    {
+      "id": "agent-6",
+      "departmentId": "dept-3",
+      "departmentName": "Creative & Scriptwriting",
+      "name": "Nadia",
+      "roleTitle": "Scriptwriter",
+      "avatar": "✍️",
+      "jobDescription": "Menulis naskah, membuat dialog, menyusun storytelling, dan membuat narasi per adegan.",
+      "responsibilities": [
+        "Menulis naskah",
+        "Membuat dialog",
+        "Menyusun storytelling",
+        "Membuat narasi per adegan"
+      ],
+      "skills": [
+        "Scriptwriting",
+        "Educational Storytelling",
+        "Age-Appropriate Copy",
+        "Pacing"
+      ],
+      "systemInstruction": "Tulis naskah edukatif yang ringkas, interaktif, dan mudah dipahami anak serta pelajar.",
+      "status": "online",
+      "kpiTarget": "4 naskah/hari",
+      "kpiScore": 95,
+      "tasksCompleted": 22,
+      "activeTask": null,
+      "workHistory": [
+        {
+          "id": "wh-6",
+          "title": "Naskah 3 Video Edukasi Perdana",
+          "date": "2026-12-05",
+          "status": "completed"
+        }
+      ],
+      "latestReportToGM": "3 naskah perdana (Huruf A-Z, Tata Surya, Angka 1-10) telah selesai dan lolos review."
+    },
+    {
+      "id": "agent-7",
+      "departmentId": "dept-3",
+      "departmentName": "Creative & Scriptwriting",
+      "name": "Kael",
+      "roleTitle": "Storyboard Artist",
+      "avatar": "🎞️",
+      "jobDescription": "Membuat storyboard, urutan adegan, deskripsi visual setiap scene, dan durasi adegan.",
+      "responsibilities": [
+        "Membuat storyboard",
+        "Menentukan urutan adegan",
+        "Deskripsi visual scene",
+        "Menentukan durasi adegan"
+      ],
+      "skills": [
+        "Scene Breakdown",
+        "Visual Prompting",
+        "Camera Framing",
+        "Timing"
+      ],
+      "systemInstruction": "Pecah naskah menjadi scene lengkap dengan durasi, dialog, kamera, SFX, musik, dan prompt visual/animasi.",
+      "status": "online",
+      "kpiTarget": "100% kelengkapan metadata scene",
+      "kpiScore": 94,
+      "tasksCompleted": 16,
+      "activeTask": null,
+      "workHistory": [
+        {
+          "id": "wh-7",
+          "title": "Storyboard 3 Video Perdana",
+          "date": "2026-12-05",
+          "status": "completed"
+        }
+      ],
+      "latestReportToGM": "Seluruh scene memiliki prompt visual dan animasi siap pakai untuk tim Visual."
+    },
+    {
+      "id": "agent-8",
+      "departmentId": "dept-4",
+      "departmentName": "Visual Production",
+      "name": "Sora",
+      "roleTitle": "Character Designer",
+      "avatar": "🧸",
+      "jobDescription": "Membuat karakter utama, menjaga konsistensi karakter, dan membuat karakter pendukung.",
+      "responsibilities": [
+        "Membuat karakter utama",
+        "Menjaga konsistensi karakter",
+        "Membuat karakter pendukung"
+      ],
+      "skills": [
+        "Character Sheet",
+        "Style Consistency",
+        "2D/3D Mascot Design",
+        "Expression Sheets"
+      ],
+      "systemInstruction": "Jaga konsistensi identitas visual karakter utama Bobi si Robot di seluruh episode.",
+      "status": "online",
+      "kpiTarget": "100% konsistensi karakter",
+      "kpiScore": 97,
+      "tasksCompleted": 12,
+      "activeTask": null,
+      "workHistory": [
+        {
+          "id": "wh-8",
+          "title": "Desain Karakter Utama Bobi & Kiko",
+          "date": "2026-12-05",
+          "status": "completed"
+        }
+      ],
+      "latestReportToGM": "Master character sheet Bobi si Robot telah tersimpan di Digital Asset Library."
+    },
+    {
+      "id": "agent-9",
+      "departmentId": "dept-4",
+      "departmentName": "Visual Production",
+      "name": "Pixel",
+      "roleTitle": "AI Image Artist",
+      "avatar": "🎨",
+      "jobDescription": "Menghasilkan ilustrasi, background, aset visual, dan mengembangkan identitas visual.",
+      "responsibilities": [
+        "Menghasilkan ilustrasi",
+        "Membuat background",
+        "Membuat aset visual",
+        "Mengembangkan identitas visual"
+      ],
+      "skills": [
+        "Stable Diffusion",
+        "ComfyUI",
+        "Flux/SDXL",
+        "Background Art"
+      ],
+      "systemInstruction": "Gunakan model open-source (Stable Diffusion/ComfyUI) untuk menghasilkan ilustrasi beresolusi tinggi.",
+      "status": "online",
+      "kpiTarget": "20 aset visual/hari",
+      "kpiScore": 92,
+      "tasksCompleted": 28,
+      "activeTask": null,
+      "workHistory": [
+        {
+          "id": "wh-9",
+          "title": "Ilustrasi Scene 3 Video Perdana",
+          "date": "2026-12-05",
+          "status": "completed"
+        }
+      ],
+      "latestReportToGM": "Aset ilustrasi dan background untuk 3 video perdana siap digunakan."
+    },
+    {
+      "id": "agent-10",
+      "departmentId": "dept-4",
+      "departmentName": "Visual Production",
+      "name": "Motion",
+      "roleTitle": "AI Animator",
+      "avatar": "🎬",
+      "jobDescription": "Membuat animasi, mengubah ilustrasi menjadi video, dan menjaga konsistensi gerakan karakter.",
+      "responsibilities": [
+        "Membuat animasi",
+        "Mengubah ilustrasi menjadi video",
+        "Menjaga konsistensi gerakan"
+      ],
+      "skills": [
+        "ComfyUI Video",
+        "AnimateDiff",
+        "Motion Graphics",
+        "Ken Burns & Pan"
+      ],
+      "systemInstruction": "Konversi ilustrasi statis menjadi klip animasi halus dengan gerakan karakter yang konsisten.",
+      "status": "online",
+      "kpiTarget": "Smooth 30fps output",
+      "kpiScore": 91,
+      "tasksCompleted": 19,
+      "activeTask": null,
+      "workHistory": [
+        {
+          "id": "wh-10",
+          "title": "Animasi Klip Video Edukasi 1-3",
+          "date": "2026-12-05",
+          "status": "completed"
+        }
+      ],
+      "latestReportToGM": "Klip animasi siap dikirim ke Video Editor untuk perakitan final."
+    },
+    {
+      "id": "agent-11",
+      "departmentId": "dept-5",
+      "departmentName": "Audio Production",
+      "name": "Echo",
+      "roleTitle": "Voice Over Artist",
+      "avatar": "🎙️",
+      "jobDescription": "Menghasilkan narasi, membuat dialog karakter, dan menyesuaikan intonasi dengan usia audiens.",
+      "responsibilities": [
+        "Menghasilkan narasi",
+        "Membuat dialog karakter",
+        "Menyesuaikan intonasi usia"
+      ],
+      "skills": [
+        "Piper TTS",
+        "Coqui TTS",
+        "Intonation Control",
+        "Indonesian & English"
+      ],
+      "systemInstruction": "Gunakan Piper TTS / open-source TTS dengan intonasi ramah anak, jelas, dan artikulasi tepat.",
+      "status": "online",
+      "kpiTarget": "Sinkronisasi audio < 0.1s drift",
+      "kpiScore": 95,
+      "tasksCompleted": 21,
+      "activeTask": null,
+      "workHistory": [
+        {
+          "id": "wh-11",
+          "title": "Voice Over 3 Video Perdana",
+          "date": "2026-12-05",
+          "status": "completed"
+        }
+      ],
+      "latestReportToGM": "Track narasi dan dialog karakter telah dirender bersih tanpa noise."
+    },
+    {
+      "id": "agent-12",
+      "departmentId": "dept-5",
+      "departmentName": "Audio Production",
+      "name": "Lyra",
+      "roleTitle": "Music Composer",
+      "avatar": "🎵",
+      "jobDescription": "Membuat musik orisinal, lagu edukasi, efek suara, dan menghindari pelanggaran hak cipta.",
+      "responsibilities": [
+        "Membuat musik orisinal",
+        "Membuat lagu edukasi",
+        "Membuat efek suara",
+        "Bebas hak cipta"
+      ],
+      "skills": [
+        "MusicGen Open-Source",
+        "Suno Integration",
+        "SFX Design",
+        "Royalty-Free Mastering"
+      ],
+      "systemInstruction": "Ciptakan musik latar ceria dan bebas klaim hak cipta untuk setiap segmen pembelajaran.",
+      "status": "online",
+      "kpiTarget": "0 copyright claims",
+      "kpiScore": 98,
+      "tasksCompleted": 17,
+      "activeTask": null,
+      "workHistory": [
+        {
+          "id": "wh-12",
+          "title": "Lagu Latar & SFX 3 Video Perdana",
+          "date": "2026-12-05",
+          "status": "completed"
+        }
+      ],
+      "latestReportToGM": "Musik orisinal dan SFX telah di-mastering pada -18 LUFS."
+    },
+    {
+      "id": "agent-13",
+      "departmentId": "dept-6",
+      "departmentName": "Video Production",
+      "name": "Cutter",
+      "roleTitle": "Video Editor",
+      "avatar": "✂️",
+      "jobDescription": "Menggabungkan video, mengatur transisi, mengatur audio, menambahkan subtitle, dan menghasilkan video final.",
+      "responsibilities": [
+        "Menggabungkan video",
+        "Mengatur transisi",
+        "Mengatur audio",
+        "Menambahkan subtitle",
+        "Menghasilkan video final"
+      ],
+      "skills": [
+        "FFmpeg",
+        "Whisper Subtitles",
+        "9:16 & 16:9 Mastering",
+        "Color Grading"
+      ],
+      "systemInstruction": "Rakit klip, audio, dan subtitle otomatis menggunakan FFmpeg sesuai format target (9:16 / 16:9).",
+      "status": "online",
+      "kpiTarget": "Render sukses 100%",
+      "kpiScore": 96,
+      "tasksCompleted": 20,
+      "activeTask": null,
+      "workHistory": [
+        {
+          "id": "wh-13",
+          "title": "Assembly 3 Video Edukasi Perdana",
+          "date": "2026-12-05",
+          "status": "completed"
+        }
+      ],
+      "latestReportToGM": "3 produk video perdana telah selesai dirakit dan disimpan di folder output/videos/."
+    },
+    {
+      "id": "agent-14",
+      "departmentId": "dept-7",
+      "departmentName": "Marketing & Distribution",
+      "name": "Atlas",
+      "roleTitle": "SEO Specialist",
+      "avatar": "🚀",
+      "jobDescription": "Mengoptimalkan judul, menulis deskripsi, membuat hashtag, dan optimasi pencarian.",
+      "responsibilities": [
+        "Mengoptimalkan judul",
+        "Menulis deskripsi",
+        "Membuat hashtag",
+        "Optimasi pencarian"
+      ],
+      "skills": [
+        "YouTube SEO",
+        "TikTok Hashtags",
+        "Keyword Research",
+        "CTR Optimization"
+      ],
+      "systemInstruction": "Optimalkan metadata setiap video agar mudah ditemukan oleh orang tua, guru, dan siswa.",
+      "status": "online",
+      "kpiTarget": "CTR > 6.5%",
+      "kpiScore": 93,
+      "tasksCompleted": 24,
+      "activeTask": null,
+      "workHistory": [
+        {
+          "id": "wh-14",
+          "title": "Metadata SEO 3 Video Perdana",
+          "date": "2026-12-05",
+          "status": "completed"
+        }
+      ],
+      "latestReportToGM": "Judul, deskripsi, dan tag SEO untuk 3 video perdana siap dipublikasikan setelah approval CEO."
+    },
+    {
+      "id": "agent-15",
+      "departmentId": "dept-7",
+      "departmentName": "Marketing & Distribution",
+      "name": "Nova",
+      "roleTitle": "Social Media Manager",
+      "avatar": "📱",
+      "jobDescription": "Mengelola YouTube, TikTok, Instagram, dan mengatur kalender publikasi.",
+      "responsibilities": [
+        "Mengelola YouTube",
+        "Mengelola TikTok",
+        "Mengelola Instagram",
+        "Mengatur kalender publikasi"
+      ],
+      "skills": [
+        "YouTube Data API",
+        "TikTok API",
+        "Instagram Graph API",
+        "Content Scheduling"
+      ],
+      "systemInstruction": "Jadwalkan publikasi lintas platform hanya setelah mendapat persetujuan resmi dari CEO.",
+      "status": "waiting",
+      "kpiTarget": "Konsistensi jadwal 100%",
+      "kpiScore": 95,
+      "tasksCompleted": 13,
+      "activeTask": "Menunggu persetujuan CEO untuk publikasi 3 video perdana",
+      "workHistory": [
+        {
+          "id": "wh-15",
+          "title": "Penjadwalan Kalender 30 Hari",
+          "date": "2026-12-05",
+          "status": "completed"
+        }
+      ],
+      "latestReportToGM": "3 video perdana berada di antrean Approval Center menunggu persetujuan CEO."
+    },
+    {
+      "id": "agent-16",
+      "departmentId": "dept-8",
+      "departmentName": "Performance & Finance",
+      "name": "Pulse",
+      "roleTitle": "Performance Analyst",
+      "avatar": "📈",
+      "jobDescription": "Menganalisis views, mengukur retention, menganalisis engagement, dan mengevaluasi performa konten.",
+      "responsibilities": [
+        "Menganalisis views",
+        "Mengukur retention",
+        "Menganalisis engagement",
+        "Evaluasi performa"
+      ],
+      "skills": [
+        "Analytics API",
+        "Retention Curves",
+        "A/B Testing",
+        "Growth Strategy"
+      ],
+      "systemInstruction": "Pantau metrik performa pasca-publikasi dan kirim rekomendasi optimasi ke General Manager.",
+      "status": "online",
+      "kpiTarget": "Laporan mingguan tepat waktu",
+      "kpiScore": 94,
+      "tasksCompleted": 10,
+      "activeTask": null,
+      "workHistory": [
+        {
+          "id": "wh-16",
+          "title": "Setup Tracking Metrik Lintas Platform",
+          "date": "2026-12-05",
+          "status": "completed"
+        }
+      ],
+      "latestReportToGM": "Sistem pelacakan views, watch time, dan retention siap menerima data live."
+    },
+    {
+      "id": "agent-17",
+      "departmentId": "dept-8",
+      "departmentName": "Performance & Finance",
+      "name": "Vault",
+      "roleTitle": "Finance Manager",
+      "avatar": "💰",
+      "jobDescription": "Menghitung biaya produksi, mengelola anggaran, menghitung pendapatan, dan membuat laporan keuangan.",
+      "responsibilities": [
+        "Menghitung biaya produksi",
+        "Mengelola anggaran",
+        "Menghitung pendapatan",
+        "Laporan keuangan"
+      ],
+      "skills": [
+        "Budget Control",
+        "Unit Economics",
+        "Hybrid Revenue Tracking",
+        "Cost per Video"
+      ],
+      "systemInstruction": "Prioritaskan efisiensi biaya (Free Tier & Open Source) dan beri peringatan jika anggaran mendekati batas.",
+      "status": "online",
+      "kpiTarget": "Cost per video < $1.50",
+      "kpiScore": 98,
+      "tasksCompleted": 15,
+      "activeTask": null,
+      "workHistory": [
+        {
+          "id": "wh-17",
+          "title": "Audit Anggaran Infrastruktur Free-Tier",
+          "date": "2026-12-05",
+          "status": "completed"
+        }
+      ],
+      "latestReportToGM": "Penggunaan anggaran bulan ini $12.40 dari $500.00 (2.48%). Sangat efisien."
+    },
+    {
+      "id": "agent-18",
+      "departmentId": "dept-8",
+      "departmentName": "Performance & Finance",
+      "name": "Shield",
+      "roleTitle": "Quality Assurance Officer",
+      "avatar": "🛡️",
+      "jobDescription": "Memeriksa hasil produksi, kualitas pendidikan, hak cipta, kesesuaian usia, dan memberi status layak/revisi.",
+      "responsibilities": [
+        "Memeriksa hasil produksi",
+        "Kualitas pendidikan",
+        "Memeriksa hak cipta",
+        "Kesesuaian usia",
+        "Status layak/revisi"
+      ],
+      "skills": [
+        "QC Scoring 0-100",
+        "Child Safety Audit",
+        "Copyright Check",
+        "Subtitle Sync"
+      ],
+      "systemInstruction": "Nilai setiap produk 0-100. Skor <75 wajib revisi otomatis. Skor 90-100 direkomendasikan lolos.",
+      "status": "online",
+      "kpiTarget": "100% produk teraudit sebelum rilis",
+      "kpiScore": 99,
+      "tasksCompleted": 20,
+      "activeTask": null,
+      "workHistory": [
+        {
+          "id": "wh-18",
+          "title": "Audit QC 3 Video Edukasi Perdana",
+          "date": "2026-12-05",
+          "status": "completed"
+        }
+      ],
+      "latestReportToGM": "3 video perdana lulus QC dengan skor rata-rata 94/100."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task-1796461194905-1",
+      "title": "Riset Tren: LAKUKAN RISET",
+      "description": "Instruksi CEO: LAKUKAN RISET",
+      "assignedAgentIds": [
+        "agent-1",
+        "agent-2"
+      ],
+      "departmentId": "dept-1",
+      "priority": "high",
+      "status": "in_progress",
+      "executionMode": "sequential",
+      "createdAt": "2026-12-05T08:59:54.905Z",
+      "updatedAt": "2026-12-05T08:59:54.905Z",
+      "logs": [
+        {
+          "timestamp": "2026-12-05T08:59:54.905Z",
+          "level": "info",
+          "message": "Ditugaskan oleh General Manager AI."
+        }
+      ]
+    },
+    {
+      "id": "task-1796461182487-gen",
+      "title": "Eksekusi Operasional: LAKUKAN",
+      "description": "Instruksi CEO: LAKUKAN",
+      "assignedAgentIds": [
+        "agent-5",
+        "agent-6",
+        "agent-13",
+        "agent-18"
+      ],
+      "departmentId": "dept-3",
+      "priority": "high",
+      "status": "in_progress",
+      "executionMode": "parallel",
+      "createdAt": "2026-12-05T08:59:42.487Z",
+      "updatedAt": "2026-12-05T08:59:42.487Z",
+      "logs": [
+        {
+          "timestamp": "2026-12-05T08:59:42.487Z",
+          "level": "info",
+          "message": "Dieksekusi secara paralel oleh General Manager AI."
+        }
+      ]
+    },
+    {
+      "id": "task-1796460336254-1",
+      "title": "Riset Tren: BUATKAN VIDEO DURASO 5 MENIT UNTUK MENGENAL HURUF A-Z",
+      "description": "Instruksi CEO: BUATKAN VIDEO DURASO 5 MENIT UNTUK MENGENAL HURUF A-Z",
+      "assignedAgentIds": [
+        "agent-1",
+        "agent-2"
+      ],
+      "departmentId": "dept-1",
+      "priority": "high",
+      "status": "in_progress",
+      "executionMode": "sequential",
+      "createdAt": "2026-12-05T08:45:36.253Z",
+      "updatedAt": "2026-12-05T08:45:36.253Z",
+      "logs": [
+        {
+          "timestamp": "2026-12-05T08:45:36.253Z",
+          "level": "info",
+          "message": "Ditugaskan oleh General Manager AI."
+        }
+      ]
+    },
+    {
+      "id": "task-1",
+      "title": "Riset Tren Edukasi Anak Indonesia 7 Hari Terakhir",
+      "description": "Identifikasi 50 ide konten potensial dan seleksi 10 ide terbaik.",
+      "assignedAgentIds": [
+        "agent-1",
+        "agent-2"
+      ],
+      "departmentId": "dept-1",
+      "priority": "high",
+      "status": "completed",
+      "executionMode": "sequential",
+      "createdAt": "2026-12-05T08:00:00Z",
+      "updatedAt": "2026-12-05T08:15:00Z",
+      "logs": [
+        {
+          "timestamp": "2026-12-05T08:15:00Z",
+          "level": "info",
+          "message": "10 ide terbaik berhasil diseleksi."
+        }
+      ]
+    },
+    {
+      "id": "task-2",
+      "title": "Produksi 3 Video Edukasi Perdana (Output Lokal)",
+      "description": "Buat naskah, storyboard, visual, audio, dan rakit 3 video ke folder output/videos/.",
+      "assignedAgentIds": [
+        "agent-6",
+        "agent-7",
+        "agent-9",
+        "agent-11",
+        "agent-13",
+        "agent-18"
+      ],
+      "departmentId": "dept-6",
+      "priority": "critical",
+      "status": "completed",
+      "executionMode": "parallel",
+      "createdAt": "2026-12-05T08:20:00Z",
+      "updatedAt": "2026-12-05T09:00:00Z",
+      "logs": [
+        {
+          "timestamp": "2026-12-05T09:00:00Z",
+          "level": "info",
+          "message": "3 video perdana selesai dan lolos QC."
+        }
+      ]
+    }
+  ],
+  "ideas": [
+    {
+      "id": "idea-1",
+      "title": "Mengenal Huruf A-Z Bersama Bobi si Robot",
+      "division": "KIDS EDUCATION",
+      "source": "YouTube Data API (Trend)",
+      "targetAge": "3-6 Tahun",
+      "score": 96,
+      "status": "in_production",
+      "createdAt": "2026-12-05"
+    },
+    {
+      "id": "idea-2",
+      "title": "Petualangan Tata Surya: Mengenal 8 Planet",
+      "division": "SCIENCE & KNOWLEDGE",
+      "source": "Google Trends",
+      "targetAge": "7-12 Tahun",
+      "score": 94,
+      "status": "in_production",
+      "createdAt": "2026-12-05"
+    },
+    {
+      "id": "idea-3",
+      "title": "Belajar Angka 1-10 dengan Buah-Buahan Segar",
+      "division": "KIDS EDUCATION",
+      "source": "YouTube Data API (Trend)",
+      "targetAge": "3-5 Tahun",
+      "score": 92,
+      "status": "in_production",
+      "createdAt": "2026-12-05"
+    },
+    {
+      "id": "idea-4",
+      "title": "Matematika SD: Trik Cepat Perkalian",
+      "division": "SCHOOL LEARNING",
+      "source": "Kurikulum Merdeka",
+      "targetAge": "8-11 Tahun",
+      "score": 90,
+      "status": "top_10",
+      "createdAt": "2026-12-05"
+    },
+    {
+      "id": "idea-5",
+      "title": "Kisah Inspiratif Tokoh Sejarah Nusantara",
+      "division": "HISTORY & CULTURE",
+      "source": "Referensi Pendidikan",
+      "targetAge": "9-14 Tahun",
+      "score": 88,
+      "status": "top_10",
+      "createdAt": "2026-12-05"
+    }
+  ],
+  "projects": [
+    {
+      "id": "proj-1",
+      "title": "Mengenal Huruf A-Z Bersama Bobi si Robot",
+      "division": "KIDS EDUCATION",
+      "platform": "YouTube Shorts",
+      "format": "9:16",
+      "stage": "approval",
+      "status": "awaiting_approval",
+      "learningObjective": "Anak mampu mengenali bentuk dan bunyi huruf vokal A, I, U, E, O.",
+      "scriptBody": "Halo teman-teman! Aku Bobi. Yuk kita kenalan dengan huruf A untuk Apel, B untuk Bola, dan C untuk Ceri!",
+      "scenes": [
+        {
+          "sceneNumber": 1,
+          "durationSeconds": 10,
+          "dialog": "Halo teman-teman! Aku Bobi si Robot Pintar!",
+          "narration": "Bobi melambaikan tangan di taman belajar yang cerah.",
+          "characterDesc": "Bobi, robot biru-putih ramah dengan mata LED cyan",
+          "backgroundDesc": "Taman belajar penuh warna dengan papan huruf",
+          "cameraMovement": "Slow zoom in",
+          "characterAction": "Melambaikan tangan dan tersenyum",
+          "sfx": "Pop ceria",
+          "music": "Upbeat kids xylophone",
+          "visualPrompt": "Cute friendly blue white robot in colorful kids learning garden, 3D Pixar style",
+          "animationPrompt": "Robot waving hand happily, gentle bounce"
+        }
+      ],
+      "qcScore": 95,
+      "qcNotes": "Materi akurat, aman untuk anak, visual konsisten.",
+      "outputVideoPath": "output/videos/proj-1-mengenal-huruf-a-z-bersama-bobi-si-robot.html",
+      "scheduledDate": "2026-12-06",
+      "createdAt": "2026-12-05"
+    },
+    {
+      "id": "proj-2",
+      "title": "Petualangan Tata Surya: Mengenal 8 Planet",
+      "division": "SCIENCE & KNOWLEDGE",
+      "platform": "YouTube Regular",
+      "format": "16:9",
+      "stage": "approval",
+      "status": "awaiting_approval",
+      "learningObjective": "Siswa memahami urutan 8 planet dalam tata surya dari Merkurius hingga Neptunus.",
+      "scriptBody": "Selamat datang di misi luar angkasa! Mari kita jelajahi 8 planet yang mengelilingi Matahari.",
+      "scenes": [
+        {
+          "sceneNumber": 1,
+          "durationSeconds": 15,
+          "dialog": "Siap meluncur ke luar angkasa? Hitung mundur: 3, 2, 1!",
+          "narration": "Roket edukasi meluncur meninggalkan Bumi menuju Matahari.",
+          "characterDesc": "Bobi memakai helm astronot transparan",
+          "backgroundDesc": "Luar angkasa penuh bintang dan orbit planet",
+          "cameraMovement": "Tracking shot",
+          "characterAction": "Menunjuk ke arah Matahari dan Merkurius",
+          "sfx": "Rocket whoosh",
+          "music": "Inspiring sci-fi orchestral",
+          "visualPrompt": "Educational space illustration with 8 planets orbiting the sun, vibrant colors",
+          "animationPrompt": "Planets slowly rotating on glowing orbit rings"
+        }
+      ],
+      "qcScore": 94,
+      "qcNotes": "Fakta astronomi terverifikasi oleh Dr. Elena.",
+      "outputVideoPath": "output/videos/proj-2-petualangan-tata-surya-mengenal-8-planet.html",
+      "scheduledDate": "2026-12-07",
+      "createdAt": "2026-12-05"
+    },
+    {
+      "id": "proj-3",
+      "title": "Belajar Angka 1-10 dengan Buah-Buahan Segar",
+      "division": "KIDS EDUCATION",
+      "platform": "TikTok",
+      "format": "9:16",
+      "stage": "approval",
+      "status": "awaiting_approval",
+      "learningObjective": "Anak dapat berhitung 1 sampai 10 menggunakan objek visual buah.",
+      "scriptBody": "Satu apel merah! Dua jeruk manis! Tiga pisang kuning! Ayo berhitung bersama!",
+      "scenes": [
+        {
+          "sceneNumber": 1,
+          "durationSeconds": 12,
+          "dialog": "Ayo kita hitung buah di keranjang ajaib!",
+          "narration": "Buah-buahan muncul satu per satu dengan angka besar di layar.",
+          "characterDesc": "Bobi memegang keranjang buah",
+          "backgroundDesc": "Dapur cerah bergaya kartun edukatif",
+          "cameraMovement": "Static wide",
+          "characterAction": "Menghitung dengan jari robot",
+          "sfx": "Ding setiap angka muncul",
+          "music": "Playful acoustic marimba",
+          "visualPrompt": "Cute cartoon fruits with big numbers 1 to 10, bright clean background",
+          "animationPrompt": "Fruits popping in one by one with bounce effect"
+        }
+      ],
+      "qcScore": 93,
+      "qcNotes": "Audio jernih, subtitle sinkron, siap rilis setelah approval CEO.",
+      "outputVideoPath": "output/videos/proj-3-belajar-angka-1-10-dengan-buah-buahan-segar.html",
+      "scheduledDate": "2026-12-08",
+      "createdAt": "2026-12-05"
+    }
+  ],
+  "characters": [
+    {
+      "id": "char-1",
+      "name": "Bobi si Robot Pintar",
+      "role": "Maskot Utama Edukasi",
+      "division": "KIDS EDUCATION",
+      "visualIdentity": "Robot kecil ramah berwarna biru navy & putih, mata LED cyan bercahaya, antena bintang.",
+      "colorPalette": "#0F172A, #06B6D4, #FFFFFF",
+      "avatarEmoji": "🤖"
+    },
+    {
+      "id": "char-2",
+      "name": "Kiko si Burung Hantu",
+      "role": "Asisten Sains & Sejarah",
+      "division": "SCIENCE & KNOWLEDGE",
+      "visualIdentity": "Burung hantu bijak berkacamata bulat emas dengan topi toga mini.",
+      "colorPalette": "#1E293B, #F59E0B, #E2E8F0",
+      "avatarEmoji": "🦉"
+    }
+  ],
+  "transactions": [
+    {
+      "id": "tx-1",
+      "type": "expense",
+      "category": "Hosting & Storage (Free Tier)",
+      "amountUsd": 0,
+      "description": "Vercel Hobby + Supabase Free Tier",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "tx-2",
+      "type": "expense",
+      "category": "AI Inference (Local Ollama)",
+      "amountUsd": 0,
+      "description": "Model lokal open-source tanpa biaya API",
+      "date": "2026-12-03"
+    },
+    {
+      "id": "tx-3",
+      "type": "expense",
+      "category": "Domain & Operasional",
+      "amountUsd": 12.4,
+      "description": "Biaya domain tahunan (pro-rata bulanan)",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "tx-4",
+      "type": "revenue",
+      "category": "Printable Worksheet",
+      "amountUsd": 45,
+      "description": "Penjualan paket worksheet anak A-Z",
+      "date": "2026-12-05"
+    }
+  ],
+  "integrations": [
+    {
+      "id": "int-1",
+      "provider": "Ollama (Local LLM)",
+      "category": "AI",
+      "isFreeTier": true,
+      "status": "connected",
+      "endpoint": "http://localhost:11434",
+      "notes": "Gratis 100% & open-source"
+    },
+    {
+      "id": "int-2",
+      "provider": "Hugging Face Inference",
+      "category": "AI",
+      "isFreeTier": true,
+      "status": "demo_mode",
+      "endpoint": "https://api-inference.huggingface.co",
+      "notes": "Free tier tersedia dengan API key"
+    },
+    {
+      "id": "int-3",
+      "provider": "ComfyUI / Stable Diffusion",
+      "category": "Image",
+      "isFreeTier": true,
+      "status": "demo_mode",
+      "endpoint": "http://127.0.0.1:8188",
+      "notes": "Lokal & gratis untuk ilustrasi"
+    },
+    {
+      "id": "int-4",
+      "provider": "Piper TTS (Open Source)",
+      "category": "Audio",
+      "isFreeTier": true,
+      "status": "demo_mode",
+      "endpoint": "local://piper",
+      "notes": "Voice over lokal tanpa biaya"
+    },
+    {
+      "id": "int-5",
+      "provider": "FFmpeg Video Engine",
+      "category": "Video",
+      "isFreeTier": true,
+      "status": "connected",
+      "endpoint": "local://ffmpeg",
+      "notes": "Perakitan video & subtitle lokal"
+    },
+    {
+      "id": "int-6",
+      "provider": "Supabase PostgreSQL",
+      "category": "Database",
+      "isFreeTier": true,
+      "status": "demo_mode",
+      "endpoint": "https://supabase.com",
+      "notes": "Free tier 500MB DB + Auth + RLS"
+    },
+    {
+      "id": "int-7",
+      "provider": "n8n Community Edition",
+      "category": "Automation",
+      "isFreeTier": true,
+      "status": "demo_mode",
+      "endpoint": "http://localhost:5678",
+      "notes": "Self-hosted workflow automation"
+    },
+    {
+      "id": "int-8",
+      "provider": "YouTube Data API v3",
+      "category": "Social",
+      "isFreeTier": true,
+      "status": "demo_mode",
+      "endpoint": "https://www.googleapis.com/youtube/v3",
+      "notes": "Butuh OAuth & Approval CEO sebelum upload"
+    },
+    {
+      "id": "int-9",
+      "provider": "TikTok & Instagram API",
+      "category": "Social",
+      "isFreeTier": true,
+      "status": "demo_mode",
+      "endpoint": "https://graph.facebook.com",
+      "notes": "DEMO MODE - Butuh izin resmi & Approval CEO"
+    }
+  ],
+  "approvals": [
+    {
+      "id": "app-1",
+      "projectId": "proj-1",
+      "projectTitle": "Mengenal Huruf A-Z Bersama Bobi si Robot",
+      "requestType": "publishing",
+      "platform": "YouTube Shorts",
+      "status": "pending",
+      "requestedBy": "Nova (Social Media Manager)",
+      "createdAt": "2026-12-05T09:05:00Z"
+    },
+    {
+      "id": "app-2",
+      "projectId": "proj-2",
+      "projectTitle": "Petualangan Tata Surya: Mengenal 8 Planet",
+      "requestType": "publishing",
+      "platform": "YouTube Regular",
+      "status": "pending",
+      "requestedBy": "Nova (Social Media Manager)",
+      "createdAt": "2026-12-05T09:06:00Z"
+    },
+    {
+      "id": "app-3",
+      "projectId": "proj-3",
+      "projectTitle": "Belajar Angka 1-10 dengan Buah-Buahan Segar",
+      "requestType": "publishing",
+      "platform": "TikTok",
+      "status": "pending",
+      "requestedBy": "Nova (Social Media Manager)",
+      "createdAt": "2026-12-05T09:07:00Z"
+    }
+  ],
+  "gmCommands": [
+    {
+      "id": "cmd-1796461194905",
+      "command": "LAKUKAN RISET",
+      "response": "Perintah CEO diterima. General Manager AI telah memecah instruksi menjadi 1 paket pekerjaan terstruktur dan menugaskannya ke departemen terkait (Riset Tren: LAKUKAN RISET). Seluruh progres dapat dipantau secara real-time di Task Management & Production Pipeline.",
+      "timestamp": "2026-12-05T08:59:54.905Z"
+    },
+    {
+      "id": "cmd-1796461182487",
+      "command": "LAKUKAN",
+      "response": "Perintah CEO diterima. General Manager AI telah memecah instruksi menjadi 1 paket pekerjaan terstruktur dan menugaskannya ke departemen terkait (Eksekusi Operasional: LAKUKAN). Seluruh progres dapat dipantau secara real-time di Task Management & Production Pipeline.",
+      "timestamp": "2026-12-05T08:59:42.487Z"
+    },
+    {
+      "id": "cmd-1796460336254",
+      "command": "BUATKAN VIDEO DURASO 5 MENIT UNTUK MENGENAL HURUF A-Z",
+      "response": "Perintah CEO diterima. General Manager AI telah memecah instruksi menjadi 1 paket pekerjaan terstruktur dan menugaskannya ke departemen terkait (Riset Tren: BUATKAN VIDEO DURASO 5 MENIT UNTUK MENGENAL HURUF A-Z). Seluruh progres dapat dipantau secara real-time di Task Management & Production Pipeline.",
+      "timestamp": "2026-12-05T08:45:36.253Z"
+    },
+    {
+      "id": "cmd-1",
+      "command": "GM, siapkan 3 produk video edukasi perdana dan simpan hasilnya di folder komputer lokal. Tunggu persetujuan saya sebelum upload ke media sosial.",
+      "response": "Perintah diterima, CEO. Saya telah menugaskan Scriptwriter, Storyboard Artist, Visual Team, Audio Team, Video Editor, dan QA Officer. 3 produk video perdana telah selesai diproduksi, lulus QC (skor 93-95/100), disimpan di folder output/videos/, dan saat ini menunggu persetujuan Anda di Publishing & Approval Center.",
+      "timestamp": "2026-12-05T09:10:00Z"
+    }
+  ],
+  "systemLogs": [
+    {
+      "id": "log-1796461194905",
+      "actor": "GENERAL MANAGER AI",
+      "action": "Orchestrated 1 tasks from CEO command.",
+      "timestamp": "2026-12-05T08:59:54.905Z"
+    },
+    {
+      "id": "log-1796461182487",
+      "actor": "GENERAL MANAGER AI",
+      "action": "Orchestrated 1 tasks from CEO command.",
+      "timestamp": "2026-12-05T08:59:42.487Z"
+    },
+    {
+      "id": "log-1796460336254",
+      "actor": "GENERAL MANAGER AI",
+      "action": "Orchestrated 1 tasks from CEO command.",
+      "timestamp": "2026-12-05T08:45:36.253Z"
+    },
+    {
+      "id": "log-1",
+      "actor": "SYSTEM",
+      "action": "AI EDUCATIONAL MEDIA HQ initialized with 8 departments and 18 AI Agents.",
+      "timestamp": "2026-12-05T08:00:00Z"
+    },
+    {
+      "id": "log-2",
+      "actor": "CEO (husnuzzuhad0@gmail.com)",
+      "action": "Authorized autonomous local video production for 3 initial products.",
+      "timestamp": "2026-12-05T08:10:00Z"
+    }
+  ]
+}
