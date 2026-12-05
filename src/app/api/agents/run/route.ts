@@ -37,7 +37,7 @@ export async function POST(request: Request) {
     const now = new Date().toISOString();
     commandId = `cmd-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
 
-    createCommandEntry({
+    await createCommandEntry({
       id: commandId,
       command: rawCommand,
       status: 'Pending',
@@ -50,12 +50,12 @@ export async function POST(request: Request) {
       updatedAt: now,
     });
 
-    updateCommandEntry(commandId, { status: 'Running' });
+    await updateCommandEntry(commandId, { status: 'Running' });
 
     const result = await runAgentBrain(resolvedAgentId, taskPrompt || rawCommand);
     const executionTimeMs = Date.now() - startTime;
 
-    const updatedEntry = updateCommandEntry(commandId, {
+    const updatedEntry = await updateCommandEntry(commandId, {
       status: result.ok ? 'Completed' : 'Failed',
       provider: result.provider,
       model: result.model,
@@ -64,7 +64,7 @@ export async function POST(request: Request) {
       error: result.error,
     });
 
-    appendLog(
+    await appendLog(
       `AGENT:${resolvedAgentId}`,
       result.ok
         ? `Completed via ${result.provider} (${result.model}) in ${executionTimeMs}ms, tokens=${result.tokensUsed}`

@@ -9,7 +9,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ ok: false, error: 'Command is required' }, { status: 400 });
     }
 
-    const db = readDB();
+    const db = await readDB();
     const lower = command.toLowerCase();
 
     // Determine relevant departments & agents based on CEO command
@@ -82,7 +82,7 @@ export async function POST(request: Request) {
       timestamp: now,
     });
 
-    writeDB(db);
+    await writeDB(db);
     return NextResponse.json({ ok: true, response: responseText, tasks: createdTasks });
   } catch (error) {
     return NextResponse.json({ ok: false, error: String(error) }, { status: 500 });

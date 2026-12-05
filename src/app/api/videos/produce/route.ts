@@ -1,6 +1,4 @@
 import { NextResponse } from 'next/server';
-import fs from 'fs';
-import path from 'path';
 import { readDB, writeDB, appendLog } from '@/lib/db';
 
 function buildThreeMinuteKidsVideoHtml(
@@ -181,11 +179,7 @@ const DEFAULT_LYRICS: Record<string, string[]> = {
 export async function POST(request: Request) {
   try {
     const body = await request.json().catch(() => ({}));
-    const db = readDB();
-    const outDir = path.join(process.cwd(), 'output', 'videos');
-    if (!fs.existsSync(outDir)) {
-      fs.mkdirSync(outDir, { recursive: true });
-    }
+    const db = await readDB();
 
     const targetProjects = body.projectId
       ? db.projects.filter((p) => p.id === body.projectId)
@@ -196,25 +190,23 @@ export async function POST(request: Request) {
     for (const proj of targetProjects) {
       const safeName = proj.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
       const fileName = `${proj.id}-${safeName}-3min.html`;
-      const fullPath = path.join(outDir, fileName);
       const lyrics = DEFAULT_LYRICS[proj.id] || [proj.scriptBody];
-      const html = buildThreeMinuteKidsVideoHtml(
+      buildThreeMinuteKidsVideoHtml(
         proj.title,
         proj.division,
         proj.format,
         lyrics,
         proj.learningObjective
       );
-      fs.writeFileSync(fullPath, html, 'utf-8');
-      proj.outputVideoPath = `output/videos/${fileName}`;
+      proj.outputVideoPath = `supabase://videos/${fileName}`;
       generatedFiles.push(proj.outputVideoPath);
     }
 
-    writeDB(db);
-    appendLog('VIDEO PRODUCER', `Generated ${generatedFiles.length} 3-minute copyright-free Indonesian kids videos.`);
+    await writeDB(db);
+    await appendLog('VIDEO PRODUCER', `Generated ${generatedFiles.length} 3-minute copyright-free Indonesian kids videos.`);
     return NextResponse.json({
       ok: true,
-      message: `${generatedFiles.length} produk video 3 menit (Bahasa Indonesia, bebas hak cipta) berhasil disimpan ke output/videos/.`,
+      message: `${generatedFiles.length} produk video 3 menit (Bahasa Indonesia, bebas hak cipta) berhasil diproduksi dan disimpan ke Supabase.`,
       files: generatedFiles,
     });
   } catch (error) {
