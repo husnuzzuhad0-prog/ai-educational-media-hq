@@ -1,22 +1,92 @@
 import { NextResponse } from 'next/server';
-import { runAgentBrain } from '@/agents/runtime';
-import { appendLog } from '@/lib/db';
+import { AGENT_BRAINS, runAgentBrain } from '@/agents/runtime';
+import { appendLog, createCommandEntry, updateCommandEntry } from '@/lib/db';
+
+function resolveAgentId(agentId?: string, prompt?: string): string {
+  if (agentId && AGENT_BRAINS[agentId]) return agentId;
+  const text = (prompt || '').toLowerCase();
+  for (const [id, cfg] of Object.entries(AGENT_BRAINS)) {
+    if (id === 'gm-ai') continue;
+    const firstName = cfg.name.toLowerCase().replace(/^dr\.\s*|^prof\.\s*/, '');
+    if (text.includes(cfg.name.toLowerCase()) || text.includes(firstName)) {
+      return id;
+    }
+  }
+  return 'gm-ai';
+}
 
 export async function POST(request: Request) {
+  const startTime = Date.now();
+  let commandId = '';
+
   try {
-    const { agentId, taskPrompt } = await request.json();
-    if (!agentId || !taskPrompt) {
-      return NextResponse.json({ ok: false, error: 'agentId and taskPrompt are required' }, { status: 400 });
+    const body = await request.json();
+    const { agentId, taskPrompt, command } = body as {
+      agentId?: string;
+      taskPrompt?: string;
+      command?: string;
+    };
+
+    const rawCommand = (command || taskPrompt || '').trim();
+    if (!rawCommand) {
+      return NextResponse.json({ ok: false, error: 'taskPrompt or command is required' }, { status: 400 });
     }
-    const result = await runAgentBrain(agentId, taskPrompt);
+
+    const resolvedAgentId = resolveAgentId(agentId, rawCommand);
+    const agentCfg = AGENT_BRAINS[resolvedAgentId];
+    const now = new Date().toISOString();
+    commandId = `cmd-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+
+    createCommandEntry({
+      id: commandId,
+      command: rawCommand,
+      status: 'Pending',
+      assignedAgentId: resolvedAgentId,
+      assignedAgentName: agentCfg?.name || resolvedAgentId,
+      provider: agentCfg?.provider || 'gemini',
+      executionTimeMs: 0,
+      response: '',
+      createdAt: now,
+      updatedAt: now,
+    });
+
+    updateCommandEntry(commandId, { status: 'Running' });
+
+    const result = await runAgentBrain(resolvedAgentId, taskPrompt || rawCommand);
+    const executionTimeMs = Date.now() - startTime;
+
+    const updatedEntry = updateCommandEntry(commandId, {
+      status: result.ok ? 'Completed' : 'Failed',
+      provider: result.provider,
+      model: result.model,
+      executionTimeMs,
+      response: result.output || '',
+      error: result.error,
+    });
+
     appendLog(
-      `AGENT:${agentId}`,
+      `AGENT:${resolvedAgentId}`,
       result.ok
-        ? `Completed via ${result.provider} (${result.model}), tokens=${result.tokensUsed}`
-        : `Failed/Waiting: ${result.error}`
+        ? `Completed via ${result.provider} (${result.model}) in ${executionTimeMs}ms, tokens=${result.tokensUsed}`
+        : `Failed in ${executionTimeMs}ms: ${result.error}`
     );
-    return NextResponse.json(result);
+
+    return NextResponse.json({
+      ...result,
+      executionTimeMs,
+      assignedAgentId: resolvedAgentId,
+      assignedAgentName: agentCfg?.name || resolvedAgentId,
+      commandEntry: updatedEntry,
+    });
   } catch (error) {
-    return NextResponse.json({ ok: false, error: String(error) }, { status: 500 });
+    const executionTimeMs = Date.now() - startTime;
+    if (commandId) {
+      updateCommandEntry(commandId, {
+        status: 'Failed',
+        executionTimeMs,
+        error: String(error),
+      });
+    }
+    return NextResponse.json({ ok: false, error: String(error), executionTimeMs }, { status: 500 });
   }
 }

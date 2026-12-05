@@ -156,6 +156,23 @@ export interface ApprovalRequest {
   notes?: string;
 }
 
+export type CommandStatus = 'Pending' | 'Running' | 'Completed' | 'Failed';
+
+export interface CommandHistoryEntry {
+  id: string;
+  command: string;
+  status: CommandStatus;
+  assignedAgentId: string;
+  assignedAgentName: string;
+  provider: string;
+  model?: string;
+  executionTimeMs: number;
+  response: string;
+  error?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
 export interface HQDatabase {
   siteConfig: SiteConfig;
   departments: Department[];
@@ -168,5 +185,6 @@ export interface HQDatabase {
   integrations: ApiIntegration[];
   approvals: ApprovalRequest[];
   gmCommands: { id: string; command: string; response: string; timestamp: string }[];
+  commandHistory: CommandHistoryEntry[];
   systemLogs: { id: string; actor: string; action: string; timestamp: string }[];
 }

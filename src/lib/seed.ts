@@ -550,6 +550,7 @@ export const INITIAL_DB: HQDatabase = {
       timestamp: '2026-12-05T09:10:00Z',
     },
   ],
+  commandHistory: [],
   systemLogs: [
     { id: 'log-1', actor: 'SYSTEM', action: 'AI EDUCATIONAL MEDIA HQ initialized with 8 departments and 18 AI Agents.', timestamp: '2026-12-05T08:00:00Z' },
     { id: 'log-2', actor: 'CEO (husnuzzuhad0@gmail.com)', action: 'Authorized autonomous local video production for 3 initial products.', timestamp: '2026-12-05T08:10:00Z' },

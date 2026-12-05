@@ -1,6 +1,6 @@
 import fs from 'fs';
 import path from 'path';
-import { HQDatabase } from './types';
+import { CommandHistoryEntry, HQDatabase } from './types';
 import { INITIAL_DB } from './seed';
 
 const DATA_DIR = path.join(process.cwd(), 'data');
@@ -16,7 +16,11 @@ export function readDB(): HQDatabase {
   }
   try {
     const raw = fs.readFileSync(DB_PATH, 'utf-8');
-    return JSON.parse(raw) as HQDatabase;
+    const parsed = JSON.parse(raw) as HQDatabase;
+    if (!Array.isArray(parsed.commandHistory)) {
+      parsed.commandHistory = [];
+    }
+    return parsed;
   } catch {
     fs.writeFileSync(DB_PATH, JSON.stringify(INITIAL_DB, null, 2), 'utf-8');
     return INITIAL_DB;
@@ -42,4 +46,30 @@ export function appendLog(actor: string, action: string): void {
     db.systemLogs = db.systemLogs.slice(0, 100);
   }
   writeDB(db);
+}
+
+export function createCommandEntry(entry: CommandHistoryEntry): CommandHistoryEntry {
+  const db = readDB();
+  db.commandHistory.unshift(entry);
+  if (db.commandHistory.length > 100) {
+    db.commandHistory = db.commandHistory.slice(0, 100);
+  }
+  writeDB(db);
+  return entry;
+}
+
+export function updateCommandEntry(
+  id: string,
+  patch: Partial<CommandHistoryEntry>
+): CommandHistoryEntry | null {
+  const db = readDB();
+  const idx = db.commandHistory.findIndex((c) => c.id === id);
+  if (idx === -1) return null;
+  db.commandHistory[idx] = {
+    ...db.commandHistory[idx],
+    ...patch,
+    updatedAt: new Date().toISOString(),
+  };
+  writeDB(db);
+  return db.commandHistory[idx];
 }

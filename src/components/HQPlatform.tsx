@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import Sidebar from './Sidebar';
 import VideoStudioEditor from './VideoStudioEditor';
-import { HQDatabase, AIAgent, ContentIdea, ContentProject, UserRole } from '@/lib/types';
+import { HQDatabase, AIAgent, ContentIdea, ContentProject, UserRole, CommandHistoryEntry } from '@/lib/types';
 import {
   Menu, Send, Plus, Trash2, Edit3, CheckCircle, XCircle, Play,
   Download, RefreshCw, AlertTriangle, Shield, Sparkles, DollarSign
@@ -16,6 +16,8 @@ export default function HQPlatform() {
   const [role, setRole] = useState<UserRole>('CEO');
   const [gmInput, setGmInput] = useState('');
   const [gmLoading, setGmLoading] = useState(false);
+  const [selectedAgentId, setSelectedAgentId] = useState<string>('auto');
+  const [latestCommandResult, setLatestCommandResult] = useState<CommandHistoryEntry | null>(null);
   const [selectedAgent, setSelectedAgent] = useState<AIAgent | null>(null);
   const [producingVideos, setProducingVideos] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
@@ -50,20 +52,76 @@ export default function HQPlatform() {
 
   const handleGMCommand = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!gmInput.trim()) return;
+    const trimmed = gmInput.trim();
+    if (!trimmed) return;
     setGmLoading(true);
+    const now = new Date().toISOString();
+    setLatestCommandResult({
+      id: `temp-${Date.now()}`,
+      command: trimmed,
+      status: 'Running',
+      assignedAgentId: selectedAgentId === 'auto' ? 'auto' : selectedAgentId,
+      assignedAgentName:
+        selectedAgentId === 'auto'
+          ? 'Auto-Detect'
+          : db?.agents.find((a) => a.id === selectedAgentId)?.name || selectedAgentId,
+      provider: 'resolving...',
+      executionTimeMs: 0,
+      response: 'Menjalankan perintah CEO...',
+      createdAt: now,
+      updatedAt: now,
+    });
     try {
-      const res = await fetch('/api/gm/command', {
+      const res = await fetch('/api/agents/run', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ command: gmInput }),
+        body: JSON.stringify({
+          agentId: selectedAgentId === 'auto' ? undefined : selectedAgentId,
+          taskPrompt: trimmed,
+          command: trimmed,
+        }),
       });
       const json = await res.json();
+      if (json.commandEntry) {
+        setLatestCommandResult(json.commandEntry);
+      } else {
+        setLatestCommandResult({
+          id: `res-${Date.now()}`,
+          command: trimmed,
+          status: json.ok ? 'Completed' : 'Failed',
+          assignedAgentId: json.assignedAgentId || 'gm-ai',
+          assignedAgentName: json.assignedAgentName || 'General Manager AI',
+          provider: json.provider || 'unknown',
+          model: json.model,
+          executionTimeMs: json.executionTimeMs || 0,
+          response: json.output || '',
+          error: json.error,
+          createdAt: now,
+          updatedAt: new Date().toISOString(),
+        });
+      }
       if (json.ok) {
         setGmInput('');
-        await fetchDB();
-        showToast('General Manager AI telah mengeksekusi dan membagi tugas!');
+        showToast(`Perintah selesai dieksekusi oleh ${json.assignedAgentName || 'Agent'}!`);
+      } else {
+        showToast(`Perintah gagal: ${json.error || 'Unknown error'}`);
       }
+      await fetchDB();
+    } catch (err) {
+      setLatestCommandResult({
+        id: `err-${Date.now()}`,
+        command: trimmed,
+        status: 'Failed',
+        assignedAgentId: selectedAgentId,
+        assignedAgentName: 'System',
+        provider: 'none',
+        executionTimeMs: 0,
+        response: '',
+        error: String(err),
+        createdAt: now,
+        updatedAt: new Date().toISOString(),
+      });
+      showToast('Gagal menghubungi /api/agents/run');
     } finally {
       setGmLoading(false);
     }
@@ -178,11 +236,25 @@ export default function HQPlatform() {
                   <Sparkles className="w-4 h-4" /> CEO Command Center → General Manager AI
                 </div>
                 <form onSubmit={handleGMCommand} className="flex flex-col sm:flex-row gap-3">
+                  <select
+                    value={selectedAgentId}
+                    onChange={(e) => setSelectedAgentId(e.target.value)}
+                    className="bg-slate-900/80 border border-slate-700 rounded-xl px-3 py-3 text-sm text-white focus:outline-none focus:border-cyan-400"
+                    aria-label="Pilih Agent"
+                  >
+                    <option value="auto">Auto-Detect Agent</option>
+                    <option value="gm-ai">General Manager AI</option>
+                    {db.agents.map((ag) => (
+                      <option key={ag.id} value={ag.id}>
+                        {ag.name} ({ag.roleTitle})
+                      </option>
+                    ))}
+                  </select>
                   <input
                     type="text"
                     value={gmInput}
                     onChange={(e) => setGmInput(e.target.value)}
-                    placeholder="Berikan perintah kepada General Manager AI..."
+                    placeholder="Contoh: Aria, berikan 3 tren pendidikan SD Indonesia"
                     className="flex-1 bg-slate-900/80 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-cyan-400"
                   />
                   <button
@@ -195,8 +267,149 @@ export default function HQPlatform() {
                   </button>
                 </form>
                 <p className="text-xs text-slate-400 mt-2">
-                  Contoh: &ldquo;GM, lakukan riset tren konten edukasi anak Indonesia selama 7 hari terakhir, pilih 10 ide terbaik, dan siapkan produksi.&rdquo;
+                  Contoh: &ldquo;Aria, berikan 3 tren pendidikan SD Indonesia&rdquo;
                 </p>
+              </div>
+
+              {/* CEO Results Panel */}
+              {(() => {
+                const activeResult = latestCommandResult || db.commandHistory?.[0] || null;
+                if (!activeResult) return null;
+                const statusColors: Record<string, string> = {
+                  Pending: 'bg-slate-100 text-slate-700 border-slate-300',
+                  Running: 'bg-amber-100 text-amber-800 border-amber-300',
+                  Completed: 'bg-emerald-100 text-emerald-800 border-emerald-300',
+                  Failed: 'bg-rose-100 text-rose-800 border-rose-300',
+                };
+                return (
+                  <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                      <h2 className="font-bold text-[#0B132B] text-base flex items-center gap-2">
+                        <Sparkles className="w-4 h-4 text-cyan-600" /> CEO Results Panel
+                      </h2>
+                      <span
+                        className={`text-xs font-bold px-2.5 py-1 rounded-full border ${
+                          statusColors[activeResult.status] || statusColors.Pending
+                        }`}
+                      >
+                        {activeResult.status}
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                      <div className="bg-slate-50 rounded-xl p-3 border border-slate-100">
+                        <div className="text-slate-500 font-medium">Assigned Agent</div>
+                        <div className="text-sm font-bold text-[#0B132B] mt-0.5">
+                          {activeResult.assignedAgentName}
+                        </div>
+                      </div>
+                      <div className="bg-slate-50 rounded-xl p-3 border border-slate-100">
+                        <div className="text-slate-500 font-medium">Provider</div>
+                        <div className="text-sm font-bold text-[#0B132B] mt-0.5 uppercase">
+                          {activeResult.provider}
+                          {activeResult.model ? ` (${activeResult.model})` : ''}
+                        </div>
+                      </div>
+                      <div className="bg-slate-50 rounded-xl p-3 border border-slate-100">
+                        <div className="text-slate-500 font-medium">Execution Time</div>
+                        <div className="text-sm font-bold text-[#0B132B] mt-0.5">
+                          {activeResult.executionTimeMs > 0
+                            ? `${(activeResult.executionTimeMs / 1000).toFixed(2)}s (${activeResult.executionTimeMs}ms)`
+                            : activeResult.status === 'Running'
+                              ? 'Running...'
+                              : '0ms'}
+                        </div>
+                      </div>
+                      <div className="bg-slate-50 rounded-xl p-3 border border-slate-100">
+                        <div className="text-slate-500 font-medium">Status</div>
+                        <div className="text-sm font-bold text-[#0B132B] mt-0.5">
+                          {activeResult.status}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-1">
+                      <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                        Command
+                      </div>
+                      <div className="bg-slate-900 text-cyan-300 rounded-xl px-4 py-2.5 text-sm font-medium">
+                        &ldquo;{activeResult.command}&rdquo;
+                      </div>
+                    </div>
+
+                    <div className="space-y-1">
+                      <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                        Response
+                      </div>
+                      {activeResult.error ? (
+                        <div className="bg-rose-50 border border-rose-200 text-rose-800 rounded-xl p-4 text-sm whitespace-pre-wrap">
+                          {activeResult.error}
+                        </div>
+                      ) : (
+                        <div className="bg-slate-50 border border-slate-200 text-slate-800 rounded-xl p-4 text-sm whitespace-pre-wrap leading-relaxed max-h-96 overflow-y-auto">
+                          {activeResult.response || 'Belum ada output.'}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                );
+              })()}
+
+              {/* Command History (Latest 20) */}
+              <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                <div className="flex items-center justify-between">
+                  <h2 className="font-bold text-[#0B132B] text-base">
+                    Command History (Latest 20)
+                  </h2>
+                  <span className="text-xs text-slate-500">
+                    Total: {db.commandHistory?.length || 0} perintah
+                  </span>
+                </div>
+                {!db.commandHistory || db.commandHistory.length === 0 ? (
+                  <p className="text-sm text-slate-500">
+                    Belum ada riwayat perintah. Kirim perintah melalui CEO Command Center di atas.
+                  </p>
+                ) : (
+                  <div className="divide-y divide-slate-100 max-h-96 overflow-y-auto">
+                    {db.commandHistory.slice(0, 20).map((item) => {
+                      const badgeClass =
+                        item.status === 'Completed'
+                          ? 'bg-emerald-100 text-emerald-800'
+                          : item.status === 'Failed'
+                            ? 'bg-rose-100 text-rose-800'
+                            : item.status === 'Running'
+                              ? 'bg-amber-100 text-amber-800'
+                              : 'bg-slate-100 text-slate-700';
+                      return (
+                        <button
+                          key={item.id}
+                          type="button"
+                          onClick={() => setLatestCommandResult(item)}
+                          className="w-full text-left py-3 px-2 hover:bg-slate-50 rounded-lg transition flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                        >
+                          <div className="min-w-0 flex-1">
+                            <div className="text-sm font-semibold text-[#0B132B] truncate">
+                              {item.command}
+                            </div>
+                            <div className="text-xs text-slate-500 mt-0.5">
+                              Agent: <span className="font-medium text-slate-700">{item.assignedAgentName}</span> · Provider:{' '}
+                              <span className="uppercase font-medium text-slate-700">{item.provider}</span> ·{' '}
+                              {item.executionTimeMs}ms
+                            </div>
+                          </div>
+                          <div className="flex items-center gap-2 shrink-0">
+                            <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full ${badgeClass}`}>
+                              {item.status}
+                            </span>
+                            <span className="text-[11px] text-slate-400">
+                              {new Date(item.createdAt).toLocaleTimeString('id-ID')}
+                            </span>
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
 
               {/* KPI Cards from Actual DB */}
