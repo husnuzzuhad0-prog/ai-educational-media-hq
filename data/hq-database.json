@@ -907,7 +907,7 @@
       ],
       "qcScore": 95,
       "qcNotes": "Materi akurat, aman untuk anak, visual konsisten.",
-      "outputVideoPath": "output/videos/proj-1-mengenal-huruf-a-z-bersama-bobi-si-robot.html",
+      "outputVideoPath": "output/videos/proj-1-mengenal-huruf-a-z-bersama-bobi-si-robot-3min.html",
       "scheduledDate": "2026-12-06",
       "createdAt": "2026-12-05"
     },
@@ -939,7 +939,7 @@
       ],
       "qcScore": 94,
       "qcNotes": "Fakta astronomi terverifikasi oleh Dr. Elena.",
-      "outputVideoPath": "output/videos/proj-2-petualangan-tata-surya-mengenal-8-planet.html",
+      "outputVideoPath": "output/videos/proj-2-petualangan-tata-surya-mengenal-8-planet-3min.html",
       "scheduledDate": "2026-12-07",
       "createdAt": "2026-12-05"
     },
@@ -971,7 +971,7 @@
       ],
       "qcScore": 93,
       "qcNotes": "Audio jernih, subtitle sinkron, siap rilis setelah approval CEO.",
-      "outputVideoPath": "output/videos/proj-3-belajar-angka-1-10-dengan-buah-buahan-segar.html",
+      "outputVideoPath": "output/videos/proj-3-belajar-angka-1-10-dengan-buah-buahan-segar-3min.html",
       "scheduledDate": "2026-12-08",
       "createdAt": "2026-12-05"
     }
@@ -1172,6 +1172,24 @@
     }
   ],
   "systemLogs": [
+    {
+      "id": "log-1796466305708",
+      "actor": "VIDEO PRODUCER",
+      "action": "Generated 3 3-minute copyright-free Indonesian kids videos.",
+      "timestamp": "2026-12-05T10:25:05.708Z"
+    },
+    {
+      "id": "log-1796466300929",
+      "actor": "VIDEO PRODUCER",
+      "action": "Generated 3 3-minute copyright-free Indonesian kids videos.",
+      "timestamp": "2026-12-05T10:25:00.929Z"
+    },
+    {
+      "id": "log-1796466295026",
+      "actor": "VIDEO PRODUCER",
+      "action": "Generated 3 3-minute copyright-free Indonesian kids videos.",
+      "timestamp": "2026-12-05T10:24:55.026Z"
+    },
     {
       "id": "log-1796461194905",
       "actor": "GENERAL MANAGER AI",

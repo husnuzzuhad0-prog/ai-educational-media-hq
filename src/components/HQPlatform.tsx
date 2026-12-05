@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import Sidebar from './Sidebar';
+import VideoStudioEditor from './VideoStudioEditor';
 import { HQDatabase, AIAgent, ContentIdea, ContentProject, UserRole } from '@/lib/types';
 import {
   Menu, Send, Plus, Trash2, Edit3, CheckCircle, XCircle, Play,
@@ -466,6 +467,28 @@ export default function HQPlatform() {
           )}
 
           {/* PRODUCTION PIPELINE & STUDIOS */}
+          {['video-studio', 'editing-studio', 'audio-studio'].includes(activeTab) && (
+            <VideoStudioEditor
+              projects={db.projects}
+              onSaveProject={async (updated) => {
+                const updatedProjects = db.projects.map((p) => (p.id === updated.id ? updated : p));
+                await saveDBPatch({ projects: updatedProjects }, `Proyek "${updated.title}" diperbarui.`);
+              }}
+              onRenderVideo={async (projectId) => {
+                const res = await fetch('/api/videos/produce', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({ projectId }),
+                });
+                const json = await res.json();
+                if (json.ok) {
+                  await fetchDB();
+                  showToast(json.message);
+                }
+              }}
+            />
+          )}
+
           {[
             'pipeline', 'content-calendar', 'script-studio', 'storyboard-studio',
             'character-studio', 'image-studio', 'video-studio', 'audio-studio',
